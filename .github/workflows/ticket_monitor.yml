@@ -1,0 +1,30 @@
+name: Avengers Doomsday Ticket Monitor
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' # Runs roughly every 5 minutes
+  workflow_dispatch:      # Lets you test it manually anytime
+
+jobs:
+  check-tickets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install playwright requests
+          playwright install chromium
+
+      - name: Check booking page
+        env:
+          TARGET_URL: "PASTE_YOUR_MOVIE_BOOKING_URL_HERE"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          KEYWORDS: "book tickets"
+        run: python check_tickets.py
