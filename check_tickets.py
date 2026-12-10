@@ -28,7 +28,6 @@ def send_alert(booking_url: str):
 
 
 def main():
-    send_alert(MOVIE_URL)
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
