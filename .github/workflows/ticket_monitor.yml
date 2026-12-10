@@ -2,8 +2,8 @@ name: Avengers Doomsday Ticket Monitor
 
 on:
   schedule:
-    - cron: '*/5 * * * *' # Runs roughly every 5 minutes
-  workflow_dispatch:      # Lets you test it manually anytime
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 jobs:
   check-tickets:
@@ -24,7 +24,5 @@ jobs:
 
       - name: Check booking page
         env:
-          TARGET_URL: "PASTE_YOUR_MOVIE_BOOKING_URL_HERE"
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          KEYWORDS: "book tickets"
         run: python check_tickets.py
